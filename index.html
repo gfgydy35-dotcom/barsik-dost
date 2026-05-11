@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Барсик-Доставка | Роли: Покупатель и Доставщик</title>
+    <title>Барсик-Доставка | Вход без пароля</title>
     <style>
-        /* ---------- ГЛОБАЛЬНЫЙ ПРЕМИУМ СТИЛЬ, ВСЕ НАДПИСИ БЕЛЫЕ ---------- */
         * {
             margin: 0;
             padding: 0;
@@ -24,7 +23,6 @@
             color: #FFFFFF;
         }
 
-        /* Абстрактный кошачий паттерн */
         body::before {
             content: "";
             position: fixed;
@@ -39,7 +37,6 @@
             z-index: 0;
         }
 
-        /* Стеклянный контейнер */
         .app-container {
             width: 100%;
             max-width: 1400px;
@@ -69,7 +66,6 @@
             }
         }
 
-        /* Логотип */
         .logo {
             display: flex;
             align-items: center;
@@ -339,10 +335,6 @@
             padding: 0.3rem 1.2rem;
             color: #FFFFFF;
         }
-        .highlight {
-            border-color: #E5B85C;
-            box-shadow: 0 0 0 2px rgba(229,184,92,0.3);
-        }
     </style>
 </head>
 <body>
@@ -354,30 +346,29 @@
                 <div class="logo-icon"></div>
                 <span>Барсик-Доставка</span>
             </div>
-            <p style="color: #FFFFFF; letter-spacing: 0.6px;">Выберите свой путь: покупайте или доставляйте</p>
+            <p style="color: #FFFFFF; letter-spacing: 0.6px;">Доставка без паролей — только ваш логин</p>
         </div>
         <div class="glass-card" style="max-width: 560px; margin: 0 auto; text-align: center;">
-            <h2 style="font-weight: 500; margin-bottom: 1.8rem;">Сервис доставки нового поколения</h2>
+            <h2 style="font-weight: 500; margin-bottom: 1.8rem;">Вход по логину</h2>
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                 <button id="showLoginBtn" style="min-width: 150px;">Войти</button>
                 <button id="showRegisterBtn" class="btn-outline" style="min-width: 150px;">Регистрация</button>
             </div>
-            <div class="small-note">Покупатели заказывают, доставщики зарабатывают</div>
+            <div class="small-note">Покупатели заказывают, доставщики зарабатывают. Никаких паролей!</div>
         </div>
     </div>
 
-    <!-- ЭКРАН ВХОДА -->
+    <!-- ЭКРАН ВХОДА (ТОЛЬКО ЛОГИН) -->
     <div id="loginScreen" class="screen" style="display: none;">
         <div style="max-width: 480px; margin: 0 auto;" class="glass-card">
-            <h2 style="margin-bottom: 1rem;">Авторизация</h2>
+            <h2 style="margin-bottom: 1rem;">Вход в аккаунт</h2>
+            <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #DDDDDD;">Введите ваш логин — пароль не нужен</p>
             <input type="text" id="loginUsername" placeholder="Логин" autocomplete="off">
-            <input type="password" id="loginPassword" placeholder="Пароль" autocomplete="off">
             <div class="flex-between">
                 <button id="doLoginBtn">Войти</button>
                 <button id="backToMainFromLogin" class="btn-outline">На главную</button>
             </div>
             <div id="loginErrorMsg" class="error-msg" style="display: none;"></div>
-            <div class="small-note" style="margin-top: 0.8rem;">Введите логин и пароль, которые указали при регистрации</div>
         </div>
     </div>
 
@@ -387,7 +378,6 @@
             <h2 style="margin-bottom: 1rem;">Создать аккаунт</h2>
             <input type="text" id="regFullName" placeholder="Ваше полное имя" autocomplete="off">
             <input type="text" id="regLogin" placeholder="Логин (уникальный)" autocomplete="off">
-            <input type="password" id="regPassword" placeholder="Пароль" autocomplete="off">
             <div class="role-selector" id="roleSelector">
                 <div class="role-option selected" data-role="buyer">Покупатель</div>
                 <div class="role-option" data-role="courier">Доставщик</div>
@@ -398,7 +388,7 @@
                 <button id="backToMainFromReg" class="btn-outline">На главную</button>
             </div>
             <div id="regErrorMsg" class="error-msg" style="display: none;"></div>
-            <div class="small-note">Покупатели создают заказы, доставщики их выполняют</div>
+            <div class="small-note">Пароли не нужны — просто запомните свой логин</div>
         </div>
     </div>
 
@@ -457,13 +447,14 @@
                 </div>
             </div>
         </div>
-        <div class="small-note">Система ролей: покупатели и курьеры работают вместе</div>
+        <div class="small-note">Система ролей: покупатели создают заказы, доставщики выполняют</div>
     </div>
 </div>
 
 <script>
     // ---------- ХРАНИЛИЩЕ ДАННЫХ ----------
-    const STORAGE_KEY = 'barsik_delivery_roles_fixed';
+    const STORAGE_KEY = 'barsik_delivery_nopassword_v2';
+    const SESSION_KEY = 'current_user_id';
 
     let currentUserId = null;
     let currentUserRole = null;
@@ -482,10 +473,22 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
     }
 
+    function saveSession(userId) {
+        if (userId) {
+            sessionStorage.setItem(SESSION_KEY, userId);
+        } else {
+            sessionStorage.removeItem(SESSION_KEY);
+        }
+    }
+
+    function getSession() {
+        return sessionStorage.getItem(SESSION_KEY);
+    }
+
     function getCurrentUser() {
         if (!currentUserId) return null;
         const users = loadUsers();
-        return users.find(u => u.id === currentUserId) || null;
+        return users.find(u => u.id == currentUserId) || null;
     }
 
     function updateUserInStorage(updatedUser) {
@@ -499,7 +502,6 @@
         return false;
     }
 
-    // Создать заказ (только для покупателя)
     function createOrder() {
         const user = getCurrentUser();
         if (!user || user.role !== 'buyer') return;
@@ -565,7 +567,6 @@
         updateUserInStorage(buyerUser);
         updateUserInStorage(courier);
         renderCourierPanel();
-        renderAvailableOrders();
     }
 
     function updateCourierOrderStatus(orderId, newStatus) {
@@ -574,17 +575,9 @@
         const users = loadUsers();
         let targetOrder = null;
         let buyerUser = null;
-        let courierOrderIndex = -1;
         if (courier.activeOrders) {
             const idx = courier.activeOrders.findIndex(o => o.id === orderId);
-            if (idx !== -1) {
-                targetOrder = courier.activeOrders[idx];
-                courierOrderIndex = idx;
-            }
-        }
-        if (!targetOrder) {
-            alert('Заказ не найден');
-            return;
+            if (idx !== -1) targetOrder = courier.activeOrders[idx];
         }
         for (let u of users) {
             if (u.role === 'buyer' && u.orders) {
@@ -603,16 +596,9 @@
                 courier.activeOrders = courier.activeOrders.filter(o => o.id !== orderId);
             }
             updateUserInStorage(courier);
-        } else {
-            if (courier.activeOrders && courierOrderIndex !== -1) {
-                courier.activeOrders[courierOrderIndex].status = newStatus;
-                updateUserInStorage(courier);
-            }
         }
         updateUserInStorage(buyerUser);
         renderCourierPanel();
-        renderAvailableOrders();
-        if (currentUserRole === 'courier') renderCourierPanel();
         if (currentUserRole === 'buyer') renderBuyerPanel();
     }
 
@@ -621,7 +607,7 @@
         if (!user || user.role !== 'buyer') return;
         const container = document.getElementById('buyerOrdersList');
         if (!user.orders || user.orders.length === 0) {
-            container.innerHTML = '<div style="color:#DDDDDD; text-align:center;">У вас пока нет заказов.</div>';
+            container.innerHTML = '<div style="color:#DDDDDD; text-align:center;">У вас пока нет заказов. Создайте первый!</div>';
             return;
         }
         container.innerHTML = '';
@@ -701,12 +687,11 @@
         }
         container.innerHTML = '';
         courier.activeOrders.forEach(order => {
-            const statusText = order.status === 'delivering' ? 'В пути' : 'Доставляется';
             const div = document.createElement('div');
             div.className = 'order-card';
             div.innerHTML = `
                 <div class="order-header">
-                    <span class="status-badge status-delivering">${statusText}</span>
+                    <span class="status-badge status-delivering">В пути</span>
                     <span style="color:#DDDDDD;">${order.dateHuman}</span>
                 </div>
                 <div class="order-description">📦 ${escapeHtml(order.description)}</div>
@@ -766,35 +751,27 @@
         const regErr = document.getElementById('regErrorMsg');
         if (loginErr) loginErr.style.display = 'none';
         if (regErr) regErr.style.display = 'none';
-        loginErr.innerHTML = '';
-        regErr.innerHTML = '';
+        if (loginErr) loginErr.innerHTML = '';
+        if (regErr) regErr.innerHTML = '';
     }
 
-    // ИСПРАВЛЕННАЯ РЕГИСТРАЦИЯ — полное сохранение пароля
+    // РЕГИСТРАЦИЯ (без пароля)
     function registerHandler() {
         clearMessages();
         const fullName = document.getElementById('regFullName').value.trim();
         const login = document.getElementById('regLogin').value.trim();
-        const password = document.getElementById('regPassword').value; // НЕ .trim() чтобы не обрезать пробелы в пароле
         const role = document.getElementById('selectedRole').value;
         
-        if (!fullName || !login || !password) {
+        if (!fullName || !login) {
             const errDiv = document.getElementById('regErrorMsg');
-            errDiv.innerText = '❌ Заполните все поля! Пароль не должен быть пустым.';
+            errDiv.innerText = 'Заполните имя и логин!';
             errDiv.style.display = 'block';
             return;
         }
         
-        if (login.length < 3) {
+        if (login.length < 2) {
             const errDiv = document.getElementById('regErrorMsg');
-            errDiv.innerText = '❌ Логин должен содержать минимум 3 символа.';
-            errDiv.style.display = 'block';
-            return;
-        }
-        
-        if (password.length < 3) {
-            const errDiv = document.getElementById('regErrorMsg');
-            errDiv.innerText = '❌ Пароль должен содержать минимум 3 символа.';
+            errDiv.innerText = 'Логин должен содержать минимум 2 символа.';
             errDiv.style.display = 'block';
             return;
         }
@@ -802,7 +779,7 @@
         const users = loadUsers();
         if (users.find(u => u.login === login)) {
             const errDiv = document.getElementById('regErrorMsg');
-            errDiv.innerText = '❌ Логин уже занят. Выберите другой.';
+            errDiv.innerText = 'Логин уже занят. Выберите другой.';
             errDiv.style.display = 'block';
             return;
         }
@@ -811,7 +788,6 @@
         const newUser = {
             id: newId,
             login: login,
-            password: password, // сохраняем как есть, без изменений
             fullName: fullName,
             role: role,
             orders: [],
@@ -820,49 +796,43 @@
         users.push(newUser);
         saveUsers(users);
         
-        // Автоматический вход после регистрации
         currentUserId = newId;
         currentUserRole = role;
+        saveSession(currentUserId);
         
-        // Очистка полей
         document.getElementById('regFullName').value = '';
         document.getElementById('regLogin').value = '';
-        document.getElementById('regPassword').value = '';
         
         renderDashboard();
         showScreen('accountScreen');
     }
 
-    // ИСПРАВЛЕННЫЙ ВХОД — точное сравнение пароля
+    // ВХОД ТОЛЬКО ПО ЛОГИНУ (БЕЗ ПАРОЛЯ)
     function loginHandler() {
         clearMessages();
         const login = document.getElementById('loginUsername').value.trim();
-        const password = document.getElementById('loginPassword').value; // не trim для точного сравнения
         
-        if (!login || !password) {
+        if (!login) {
             const errDiv = document.getElementById('loginErrorMsg');
-            errDiv.innerText = '❌ Введите логин и пароль.';
+            errDiv.innerText = 'Введите логин.';
             errDiv.style.display = 'block';
             return;
         }
         
         const users = loadUsers();
-        console.log('Все пользователи:', users.map(u => ({login: u.login, passLength: u.password.length})));
-        
-        // Точное сравнение логина и пароля
-        const user = users.find(u => u.login === login && u.password === password);
+        const user = users.find(u => u.login === login);
         
         if (!user) {
             const errDiv = document.getElementById('loginErrorMsg');
-            errDiv.innerText = '❌ Неверный логин или пароль. Проверьте правильность ввода (пароль чувствителен к регистру).';
+            errDiv.innerText = 'Пользователь с таким логином не найден. Зарегистрируйтесь.';
             errDiv.style.display = 'block';
             return;
         }
         
         currentUserId = user.id;
         currentUserRole = user.role;
+        saveSession(currentUserId);
         document.getElementById('loginUsername').value = '';
-        document.getElementById('loginPassword').value = '';
         renderDashboard();
         showScreen('accountScreen');
     }
@@ -870,6 +840,7 @@
     function logoutHandler() {
         currentUserId = null;
         currentUserRole = null;
+        saveSession(null);
         showScreen('mainScreen');
         clearMessages();
     }
@@ -883,7 +854,6 @@
                 document.getElementById('selectedRole').value = opt.getAttribute('data-role');
             });
         });
-        document.getElementById('selectedRole').value = 'buyer';
     }
 
     function initEventListeners() {
@@ -896,16 +866,40 @@
         document.getElementById('logoutBtn').addEventListener('click', logoutHandler);
         document.getElementById('createOrderBtn').addEventListener('click', createOrder);
         
-        document.getElementById('loginPassword')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') loginHandler(); });
-        document.getElementById('regPassword')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') registerHandler(); });
+        document.getElementById('loginUsername')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') loginHandler(); });
+        document.getElementById('regLogin')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') registerHandler(); });
         initRoleSelector();
+    }
+
+    function restoreSession() {
+        const savedUserId = getSession();
+        if (savedUserId) {
+            const users = loadUsers();
+            const user = users.find(u => u.id == savedUserId);
+            if (user) {
+                currentUserId = user.id;
+                currentUserRole = user.role;
+                renderDashboard();
+                showScreen('accountScreen');
+                return true;
+            } else {
+                saveSession(null);
+            }
+        }
+        return false;
     }
 
     function startApp() {
         initEventListeners();
-        if (!localStorage.getItem(STORAGE_KEY)) saveUsers([]);
-        currentUserId = null;
-        showScreen('mainScreen');
+        if (!localStorage.getItem(STORAGE_KEY)) {
+            saveUsers([]);
+        }
+        
+        const restored = restoreSession();
+        if (!restored) {
+            currentUserId = null;
+            showScreen('mainScreen');
+        }
     }
 
     function escapeHtml(str) {
