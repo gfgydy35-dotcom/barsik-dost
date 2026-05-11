@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Барсик-Доставка | Роли: Покупатель и Доставщик</title>
     <style>
-        /* ---------- ГЛОБАЛЬНЫЙ ПРЕМИУМ СТИЛЬ, ТЁМНАЯ ТЕМА ---------- */
+        /* ---------- ГЛОБАЛЬНЫЙ ПРЕМИУМ СТИЛЬ, ВСЕ НАДПИСИ БЕЛЫЕ ---------- */
         * {
             margin: 0;
             padding: 0;
@@ -21,9 +21,10 @@
             align-items: center;
             padding: 20px;
             position: relative;
+            color: #FFFFFF; /* Базовый белый цвет для всего текста */
         }
 
-        /* Абстрактный кошачий паттерн */
+        /* Абстрактный кошачий паттерн (только фон, не влияет на текст) */
         body::before {
             content: "";
             position: fixed;
@@ -50,6 +51,7 @@
             transition: all 0.3s ease;
             border: 1px solid rgba(220, 180, 100, 0.25);
             z-index: 2;
+            color: #FFFFFF;
         }
 
         /* Анимация появления */
@@ -68,7 +70,7 @@
             }
         }
 
-        /* Логотип с CSS-лапкой */
+        /* Логотип — теперь белый текст, без градиента */
         .logo {
             display: flex;
             align-items: center;
@@ -76,10 +78,7 @@
             font-weight: 700;
             font-size: 1.9rem;
             letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #F5E7D3 0%, #E5C28E 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: #FFFFFF;
             margin-bottom: 1.2rem;
             justify-content: center;
         }
@@ -92,6 +91,7 @@
             position: relative;
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
+        /* Стилизованная лапка */
         .logo-icon::before {
             content: "";
             position: absolute;
@@ -125,19 +125,16 @@
             border: 1px solid rgba(220, 180, 100, 0.3);
             box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.5);
             transition: transform 0.2s, border-color 0.2s;
+            color: #FFFFFF;
         }
 
         .glass-card:hover {
             border-color: rgba(220, 180, 100, 0.65);
         }
 
-        input, select, textarea, button {
-            font-family: inherit;
-            font-size: 1rem;
-            border-radius: 1.8rem;
-            border: none;
-            outline: none;
-            transition: all 0.2s;
+        /* Все текстовые элементы внутри — белые */
+        h1, h2, h3, h4, p, span, a, div, label, .small-note, .order-description, .order-address {
+            color: #FFFFFF;
         }
 
         input, select, textarea {
@@ -145,18 +142,17 @@
             padding: 0.9rem 1.5rem;
             background: rgba(0, 0, 0, 0.55);
             border: 1.5px solid rgba(220, 180, 100, 0.35);
-            color: #F7EFE2;
+            color: #FFFFFF;
             margin-bottom: 1.2rem;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 1.8rem;
+            outline: none;
+            transition: all 0.2s;
         }
 
-        select {
-            appearance: none;
-            cursor: pointer;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 90px;
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
         }
 
         input:focus, select:focus, textarea:focus {
@@ -166,12 +162,17 @@
 
         button {
             background: linear-gradient(95deg, #D9AA55, #BA8434);
-            color: #0A0C12;
+            color: #FFFFFF;
             font-weight: 700;
             padding: 0.85rem 1.8rem;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
             letter-spacing: 0.3px;
+            border: none;
+            border-radius: 1.8rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s;
         }
 
         button:hover {
@@ -183,7 +184,7 @@
         .btn-outline {
             background: transparent;
             border: 1.5px solid #E5B85C;
-            color: #E5B85C;
+            color: #FFFFFF;
             box-shadow: none;
         }
         .btn-outline:hover {
@@ -191,18 +192,19 @@
             transform: translateY(-2px);
         }
 
-        /* Статусы заказов */
+        /* Статусы заказов — текст белый, фон цветной */
         .status-badge {
             display: inline-block;
             padding: 0.25rem 1rem;
             border-radius: 2rem;
             font-size: 0.75rem;
             font-weight: 600;
+            color: #FFFFFF;
         }
-        .status-new { background: #C9A03D; color: #1E1A10; }
-        .status-delivering { background: #E58D3A; color: #1A1308; }
-        .status-delivered { background: #6CA86C; color: #0E1E0E; }
-        .status-cancelled { background: #A55A4A; color: #1E0C08; }
+        .status-new { background: #C9A03D; }
+        .status-delivering { background: #E58D3A; }
+        .status-delivered { background: #6CA86C; }
+        .status-cancelled { background: #A55A4A; }
 
         /* Списки заказов */
         .orders-list {
@@ -219,6 +221,7 @@
             border-radius: 1.6rem;
             padding: 1.2rem;
             border-left: 5px solid #E5B85C;
+            color: #FFFFFF;
         }
         .order-header {
             display: flex;
@@ -229,13 +232,13 @@
         }
         .order-description {
             font-weight: 500;
-            color: #F0E0C0;
             margin: 0.5rem 0;
+            color: #FFFFFF;
         }
         .order-address {
             font-size: 0.85rem;
-            color: #B8A876;
             margin-bottom: 0.8rem;
+            color: #DDDDDD;
         }
         .order-actions {
             display: flex;
@@ -247,10 +250,11 @@
             padding: 0.4rem 1.2rem;
             font-size: 0.8rem;
             background: rgba(220, 180, 100, 0.2);
-            color: #E5C28E;
+            color: #FFFFFF;
             border: 1px solid #E5B85C;
             border-radius: 2rem;
             cursor: pointer;
+            transition: 0.2s;
         }
         .small-btn:hover {
             background: rgba(220, 180, 100, 0.5);
@@ -262,14 +266,14 @@
             padding: 0.8rem;
             border-radius: 1.2rem;
             margin-top: 1rem;
-            color: #FFB4A2;
+            color: #FFFFFF;
         }
         .success-msg {
             background: rgba(80, 180, 100, 0.2);
             border-left: 4px solid #94D2A5;
             padding: 0.8rem;
             border-radius: 1.2rem;
-            color: #C0E0C0;
+            color: #FFFFFF;
         }
 
         .flex-between {
@@ -296,19 +300,17 @@
 
         .small-note {
             font-size: 0.75rem;
-            color: #9B8E6E;
             text-align: center;
             margin-top: 1rem;
+            color: #DDDDDD;
         }
         hr {
             border-color: rgba(220, 180, 100, 0.2);
             margin: 1rem 0;
         }
         .welcome-name {
-            background: linear-gradient(120deg, #F3DEB2, #D6A55C);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: #FFFFFF;
+            font-weight: 600;
         }
         ::-webkit-scrollbar {
             width: 5px;
@@ -335,10 +337,17 @@
             border-radius: 2rem;
             cursor: pointer;
             border: 1px solid transparent;
+            color: #FFFFFF;
         }
         .role-option.selected {
             border-color: #E5B85C;
             background: rgba(229,184,92,0.2);
+        }
+        .balance-badge {
+            background: linear-gradient(145deg,#1E1B16,#100E0A);
+            border-radius: 2rem;
+            padding: 0.3rem 1.2rem;
+            color: #FFFFFF;
         }
     </style>
 </head>
@@ -351,7 +360,7 @@
                 <div class="logo-icon"></div>
                 <span>Барсик-Доставка</span>
             </div>
-            <p style="color: #CEB27A; letter-spacing: 0.6px;">Выберите свой путь: покупайте или доставляйте</p>
+            <p style="color: #FFFFFF; letter-spacing: 0.6px;">Выберите свой путь: покупайте или доставляйте</p>
         </div>
         <div class="glass-card" style="max-width: 560px; margin: 0 auto; text-align: center;">
             <h2 style="font-weight: 500; margin-bottom: 1.8rem;">Сервис доставки нового поколения</h2>
@@ -412,9 +421,9 @@
             <div class="flex-between">
                 <div>
                     <h3>Здравствуйте, <span id="accFullName" class="welcome-name"></span></h3>
-                    <p id="roleDescription" style="color:#B8A77A;"></p>
+                    <p id="roleDescription" style="color: #DDDDDD;"></p>
                 </div>
-                <div class="balance-badge" style="background: linear-gradient(145deg,#1E1B16,#100E0A); border-radius:2rem; padding:0.3rem 1.2rem;">
+                <div class="balance-badge">
                     <span id="roleStatBadge"></span>
                 </div>
             </div>
@@ -433,7 +442,7 @@
                 <div class="glass-card">
                     <h3>Мои заказы</h3>
                     <div id="buyerOrdersList" class="orders-list">
-                        <div style="color:#958E7A; text-align:center;">Загрузка...</div>
+                        <div style="color:#DDDDDD; text-align:center;">Загрузка...</div>
                     </div>
                 </div>
             </div>
@@ -444,18 +453,18 @@
                 <div class="glass-card">
                     <h3>Доступные заказы (новые)</h3>
                     <div id="availableOrdersList" class="orders-list">
-                        <div style="color:#958E7A; text-align:center;">Поиск заказов...</div>
+                        <div style="color:#DDDDDD; text-align:center;">Поиск заказов...</div>
                     </div>
                 </div>
                 <div class="glass-card">
                     <h3>Мои активные заказы</h3>
                     <div id="courierActiveOrdersList" class="orders-list">
-                        <div style="color:#958E7A; text-align:center;">Нет активных заказов</div>
+                        <div style="color:#DDDDDD; text-align:center;">Нет активных заказов</div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="small-note" style="margin-top:1.5rem;">Система ролей: покупатели и курьеры работают вместе</div>
+        <div class="small-note">Система ролей: покупатели и курьеры работают вместе</div>
     </div>
 </div>
 
@@ -508,7 +517,7 @@
             id: Date.now() + '-' + Math.floor(Math.random() * 10000),
             description: description,
             address: address,
-            status: 'new',          // new, delivering, delivered, cancelled
+            status: 'new',
             createdAt: new Date().toISOString(),
             dateHuman: new Date().toLocaleString('ru-RU'),
             buyerId: user.id,
@@ -554,19 +563,17 @@
         targetOrder.status = 'delivering';
         targetOrder.courierId = courier.id;
         targetOrder.courierName = courier.fullName;
-        // Добавляем заказ в список курьера
         if (!courier.activeOrders) courier.activeOrders = [];
         const courierOrderCopy = { ...targetOrder, buyerId: buyerUser.id, buyerName: buyerUser.fullName };
         courier.activeOrders.unshift(courierOrderCopy);
         if (courier.activeOrders.length > 30) courier.activeOrders.pop();
-        // Обновляем покупателя и курьера
         updateUserInStorage(buyerUser);
         updateUserInStorage(courier);
         renderCourierPanel();
         renderAvailableOrders();
     }
 
-    // Обновить статус заказа (курьер: завершить доставку или отменить)
+    // Обновить статус заказа (курьер)
     function updateCourierOrderStatus(orderId, newStatus) {
         const courier = getCurrentUser();
         if (!courier || courier.role !== 'courier') return;
@@ -585,7 +592,6 @@
             alert('Заказ не найден');
             return;
         }
-        // Найти заказ у покупателя
         for (let u of users) {
             if (u.role === 'buyer' && u.orders) {
                 const ord = u.orders.find(o => o.id === orderId);
@@ -599,13 +605,11 @@
         if (!targetOrder) return;
         targetOrder.status = newStatus;
         if (newStatus === 'delivered' || newStatus === 'cancelled') {
-            // Убираем из активных заказов курьера
             if (courier.activeOrders) {
                 courier.activeOrders = courier.activeOrders.filter(o => o.id !== orderId);
             }
             updateUserInStorage(courier);
         } else {
-            // Обновляем копию у курьера
             if (courier.activeOrders && courierOrderIndex !== -1) {
                 courier.activeOrders[courierOrderIndex].status = newStatus;
                 updateUserInStorage(courier);
@@ -624,7 +628,7 @@
         if (!user || user.role !== 'buyer') return;
         const container = document.getElementById('buyerOrdersList');
         if (!user.orders || user.orders.length === 0) {
-            container.innerHTML = '<div style="color:#958E7A; text-align:center;">У вас пока нет заказов.</div>';
+            container.innerHTML = '<div style="color:#DDDDDD; text-align:center;">У вас пока нет заказов.</div>';
             return;
         }
         container.innerHTML = '';
@@ -640,7 +644,7 @@
             div.innerHTML = `
                 <div class="order-header">
                     <span class="status-badge ${statusClass}">${statusText}</span>
-                    <span style="font-size:0.7rem;">${order.dateHuman}</span>
+                    <span style="font-size:0.7rem; color:#DDDDDD;">${order.dateHuman}</span>
                 </div>
                 <div class="order-description">📦 ${escapeHtml(order.description)}</div>
                 <div class="order-address">📍 ${escapeHtml(order.address)}</div>
@@ -666,7 +670,7 @@
         }
         const container = document.getElementById('availableOrdersList');
         if (available.length === 0) {
-            container.innerHTML = '<div style="color:#958E7A; text-align:center;">Нет новых заказов</div>';
+            container.innerHTML = '<div style="color:#DDDDDD; text-align:center;">Нет новых заказов</div>';
             return;
         }
         container.innerHTML = '';
@@ -676,7 +680,7 @@
             div.innerHTML = `
                 <div class="order-header">
                     <span class="status-badge status-new">Новый</span>
-                    <span>${order.dateHuman}</span>
+                    <span style="color:#DDDDDD;">${order.dateHuman}</span>
                 </div>
                 <div class="order-description">📦 ${escapeHtml(order.description)}</div>
                 <div class="order-address">📍 ${escapeHtml(order.address)}</div>
@@ -701,7 +705,7 @@
         if (!courier || courier.role !== 'courier') return;
         const container = document.getElementById('courierActiveOrdersList');
         if (!courier.activeOrders || courier.activeOrders.length === 0) {
-            container.innerHTML = '<div style="color:#958E7A; text-align:center;">Нет активных заказов</div>';
+            container.innerHTML = '<div style="color:#DDDDDD; text-align:center;">Нет активных заказов</div>';
             return;
         }
         container.innerHTML = '';
@@ -712,7 +716,7 @@
             div.innerHTML = `
                 <div class="order-header">
                     <span class="status-badge status-delivering">${statusText}</span>
-                    <span>${order.dateHuman}</span>
+                    <span style="color:#DDDDDD;">${order.dateHuman}</span>
                 </div>
                 <div class="order-description">📦 ${escapeHtml(order.description)}</div>
                 <div class="order-address">📍 ${escapeHtml(order.address)}</div>
@@ -743,14 +747,15 @@
         document.getElementById('accFullName').innerText = user.fullName.split(' ')[0];
         if (user.role === 'buyer') {
             document.getElementById('roleDescription').innerText = 'Ваша роль: Покупатель';
-            document.getElementById('roleStatBadge').innerHTML = '🛍️ Активных заказов: ' + (user.orders ? user.orders.filter(o => o.status !== 'delivered' && o.status !== 'cancelled').length : 0);
+            const activeCount = user.orders ? user.orders.filter(o => o.status !== 'delivered' && o.status !== 'cancelled').length : 0;
+            document.getElementById('roleStatBadge').innerHTML = `🛍️ Активных заказов: ${activeCount}`;
             document.getElementById('buyerPanel').style.display = 'block';
             document.getElementById('courierPanel').style.display = 'none';
             renderBuyerPanel();
         } else {
             document.getElementById('roleDescription').innerText = 'Ваша роль: Доставщик';
             const activeCount = user.activeOrders ? user.activeOrders.length : 0;
-            document.getElementById('roleStatBadge').innerHTML = '🚚 Активных заказов: ' + activeCount;
+            document.getElementById('roleStatBadge').innerHTML = `🚚 Активных заказов: ${activeCount}`;
             document.getElementById('buyerPanel').style.display = 'none';
             document.getElementById('courierPanel').style.display = 'block';
             renderCourierPanel();
@@ -835,7 +840,6 @@
         showScreen('mainScreen');
     }
 
-    // Выбор роли при регистрации
     function initRoleSelector() {
         const options = document.querySelectorAll('.role-option');
         options.forEach(opt => {
@@ -857,7 +861,6 @@
         document.getElementById('doRegisterBtn').addEventListener('click', registerHandler);
         document.getElementById('logoutBtn').addEventListener('click', logoutHandler);
         document.getElementById('createOrderBtn').addEventListener('click', createOrder);
-        // Enter
         document.getElementById('loginPassword')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') loginHandler(); });
         document.getElementById('regPassword')?.addEventListener('keypress', (e) => { if(e.key === 'Enter') registerHandler(); });
         initRoleSelector();
